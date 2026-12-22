@@ -2,8 +2,7 @@ pluginManagement {
     repositories { google(); mavenCentral(); gradlePluginPortal() }
 }
 dependencyResolutionManagement {
-    // JitPack: NewPipeExtractor is published only there.
-    repositories { google(); mavenCentral(); maven("https://jitpack.io") }
+    repositories { google(); mavenCentral() }
 }
-rootProject.name = "yt-auto"
+rootProject.name = "jellyfin-auto"
 include(":app")

@@ -11,7 +11,7 @@
 set -euo pipefail
 
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
-AVD=${AVD:-youtube_auto_test}
+AVD=${AVD:-jellyfin_auto_test}
 SERIAL=${SERIAL:-emulator-5554}
 FIFO=${FIFO:-/tmp/dhu.fifo}
 AA=com.google.android.projection.gearhead
@@ -33,7 +33,7 @@ adb emu geo fix "${LON:--46.6564}" "${LAT:--23.5614}" >/dev/null
 
 if [ "${1:-}" = --install ]; then
   ./gradlew -q assembleDebug
-  adb install -r app/build/outputs/apk/debug/yt-auto-*-debug.apk
+  adb install -r app/build/outputs/apk/debug/jellyfin-auto-*-debug.apk
 fi
 
 # Taps the center of the first UI node whose text or content-desc matches $1 (a regex).

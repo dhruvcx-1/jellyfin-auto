@@ -8,11 +8,9 @@
     <!-- GPS speed, for the audio-only cover while the car moves. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Install warning (spec install-check): the notification when the car connects, and seeing KingInstaller. -->
+    <!-- Install warning: notification when the car connects, and seeing KingInstaller. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Offline downloads (spec offline-download): the foreground service that downloads the queue. -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <queries>
         <package android:name="com.example.kinginstaller" />
     </queries>
@@ -23,11 +21,13 @@
         <package android:name="com.google.android.apps.maps" />
     </queries>
 
+    <!-- usesCleartextTraffic allows local LAN Jellyfin servers (e.g. http://192.168.x.x:8096). -->
     <application
         android:icon="@mipmap/ic_launcher"
-        android:label="YT Auto"
+        android:label="Jellyfin Auto"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
         <meta-data
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
@@ -35,10 +35,11 @@
             android:name="androidx.car.app.minCarApiLevel"
             android:value="1" />
 
-        <!-- Phone-side login: the car display has no keyboard, so sign in here; cookies are shared. -->
+        <!-- Phone launcher: server setup, Jellyfin web UI (shared session with car), and remote control bar. -->
         <activity
             android:name=".LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -47,44 +48,28 @@
 
         <activity android:name=".SettingsActivity" />
 
-        <!-- Offline downloads: see and delete them on the phone. -->
-        <activity android:name=".DownloadsActivity" />
-
-        <!-- Share target: Share > YT Auto on a YouTube link plays it in the car. No UI, a toast only. -->
+        <!-- Share target: share a Jellyfin item link to play it in the car. Also handles voice search. -->
         <activity
             android:name=".ShareActivity"
             android:exported="true"
-            android:label="YT Auto"
+            android:label="Jellyfin Auto"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Voice search from the phone's assistant: "Ok Google, play X on YT Auto". -->
+            <!-- Voice search from the phone's assistant: "Ok Google, play X on Jellyfin Auto". -->
             <intent-filter>
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <!-- Share target: Share > "Baixar no YT Auto" on a YouTube link downloads it for offline. No UI, a toast only. -->
-        <activity
-            android:name=".DownloadShareActivity"
-            android:exported="true"
-            android:label="@string/dl_share_label"
-            android:theme="@android:style/Theme.NoDisplay">
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-        </activity>
-
-        <!-- Thumbnails for the car's media list (Android Auto only loads content:// artwork). -->
+        <!-- Artwork for the car's media list (Android Auto only loads content:// artwork). -->
         <provider
             android:name=".ThumbProvider"
-            android:authorities="dev.begati.youtubeauto.thumbs"
+            android:authorities="dev.jellyfinauto.app.thumbs"
             android:exported="true" />
 
         <!-- Media source for Android Auto's now-playing card; playback lives in the navigation screen. -->
@@ -96,17 +81,11 @@
             </intent-filter>
         </service>
 
-        <!-- Offline downloads: empties the download queue, one video at a time. -->
-        <service
-            android:name=".DownloadService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
-
         <!-- Reads the Waze / Google Maps turn instruction for the car screen (setting "On-screen navigation"). -->
         <service
             android:name=".NavListener"
             android:exported="true"
-            android:label="YT Auto"
+            android:label="Jellyfin Auto"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -115,7 +94,7 @@
 
         <!-- Navigation category: the only one that hands us a raw Surface to draw on. -->
         <service
-            android:name=".YoutubeCarAppService"
+            android:name=".JellyfinCarAppService"
             android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Always dark, whatever the phone's theme: WebViews then ask YouTube for its dark theme
-         (prefers-color-scheme follows the theme's isLightTheme). Shared items go in Base.AppTheme, which AppTheme
-         extends here and in values-v35 (Android 15+ adds the edge-to-edge opt-out there). -->
+    <!-- Always dark, whatever the phone's theme: matches Jellyfin's dark UI. -->
     <style name="Base.AppTheme" parent="@android:style/Theme.DeviceDefault" />
     <style name="AppTheme" parent="Base.AppTheme" />
 </resources>

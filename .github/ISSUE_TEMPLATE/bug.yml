@@ -1,11 +1,11 @@
 name: Bug report
-description: Something in YT Auto doesn't work as expected
+description: Something in Jellyfin Auto doesn't work as expected
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report! If YT Auto doesn't show up in the car at all, check [Troubleshooting](https://github.com/begati/yt-auto/blob/master/docs/troubleshooting.md) first. It must be installed (and updated) through KingInstaller.
+        Thanks for the report! If Jellyfin Auto doesn't show up in the car at all, check `docs/troubleshooting.md` first.
   - type: textarea
     id: what
     attributes:
@@ -16,9 +16,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: YT Auto version
-      description: The name of the `.apk` you installed, or Android settings > Apps > YT Auto.
-      placeholder: "1.9"
+      label: Jellyfin Auto & Server version
+      description: App version (e.g. 1.0) and Jellyfin server version (e.g. 10.10.3).
+      placeholder: "App 1.0 / Jellyfin 10.10.3"
     validations:
       required: true
   - type: input
@@ -43,7 +43,7 @@ body:
   - type: dropdown
     id: install
     attributes:
-      label: How YT Auto was installed
+      label: How Jellyfin Auto was installed
       options:
         - KingInstaller - Install as king
         - KingInstaller - Oppo/Realme/OnePlus
@@ -56,5 +56,5 @@ body:
   - type: textarea
     id: screens
     attributes:
-      label: Screenshots or photos
-      description: A screenshot of the phone or a photo of the car screen helps a lot. Drag images here.
+      label: Screenshots or logs
+      description: A screenshot of the phone or photo of the car screen helps a lot.

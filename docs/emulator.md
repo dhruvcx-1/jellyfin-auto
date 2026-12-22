@@ -1,6 +1,6 @@
 # Car emulator: Android Auto without a phone
 
-YT Auto is run, debugged and tested on an Android emulator that projects Android Auto to the
+Jellyfin Auto is run, debugged and tested on an Android emulator that projects Android Auto to the
 [Desktop Head Unit (DHU)](https://developer.android.com/training/cars/testing/dhu). No phone or car is needed.
 
 Once it is set up, one command runs it:
@@ -70,9 +70,9 @@ The image must be `google_apis_playstore`. Neither `google_apis` nor AOSP ships 
 ### 2. Create the AVD
 
 ```bash
-avdmanager create avd -n youtube_auto_test -d pixel_7 \
+avdmanager create avd -n jellyfin_auto_test -d pixel_7 \
   -k "system-images;android-34;google_apis_playstore;x86_64"
-emulator -avd youtube_auto_test -no-boot-anim &
+emulator -avd jellyfin_auto_test -no-boot-anim &
 adb -s emulator-5554 shell pm path com.google.android.projection.gearhead   # must print .../AndroidAutoStubPrebuilt.apk
 ```
 
@@ -172,7 +172,7 @@ server**. `scripts/car-emulator.sh` taps it for you on every boot.
 3. If the DHU still asks for notification access, close the DHU and run the script again. Android Auto only re-reads
    the permissions on a new connection.
 
-YT Auto is in the car's app grid.
+Jellyfin Auto is in the car's app grid.
 
 ## Gotchas
 
@@ -180,7 +180,7 @@ YT Auto is in the car's app grid.
   script sets `ANDROID_SERIAL` for its own calls.
 - **Server stops:** the head unit server stops on every emulator reboot and on `am force-stop` of Android Auto.
   The script starts it again, because adb cannot (the service is not exported).
-- **Reinstalling:** after reinstalling the YT Auto APK while the DHU is connected, Android Auto can keep stale
+- **Reinstalling:** after reinstalling the Jellyfin Auto APK while the DHU is connected, Android Auto can keep stale
   resources (wrong icons). Reconnect the DHU by running the script again.
 - **DHU never connects:** the DHU's log is buffered when it goes to a file, so a missing "connected" line proves
   nothing; a `screenshot` that never lands does. If a restarted DHU stays black, stop and start the head unit server
